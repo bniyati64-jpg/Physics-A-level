@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A-LEVEL PHYSICS: KRILLION</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #05080f;
+      --bg-panel: #0b1220;
+      --bg-card: #0f172a;
+      --cyan: #22d3ee;
+      --amber: #fbbf24;
+      --magenta: #e879f9;
+      --green: #34d399;
+      --red: #fb7185;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-deep);
+      color: #e2e8f0;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 15% 15%, rgba(34, 211, 238, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(232, 121, 249, 0.10), transparent 42%);
+      background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
+    }
+
+    .font-mono-sci {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .glass-panel {
+      background: rgba(11, 18, 32, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .glow-cyan {
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.32);
+    }
+
+    .glow-amber {
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.32);
+    }
+
+    .glow-magenta {
+      box-shadow: 0 0 18px rgba(232, 121, 249, 0.32);
+    }
+
+    .text-glow-cyan {
+      text-shadow: 0 0 14px rgba(34, 211, 238, 0.65);
+    }
+
+    .option-btn {
+      transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: rgba(34, 211, 238, 0.8);
+      background-color: rgba(34, 211, 238, 0.09);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.18);
+    }
+
+    .option-btn:disabled {
+      cursor: not-allowed;
+    }
+
+    .option-eliminated {
+      opacity: 0.2;
+      pointer-events: none;
+      text-decoration: line-through;
+    }
+
+    .option-correct {
+      border-color: #34d399 !important;
+      background-color: rgba(52, 211, 153, 0.16) !important;
+      box-shadow: 0 0 20px rgba(52, 211, 153, 0.35) !important;
+    }
+
+    .option-wrong {
+      border-color: #fb7185 !important;
+      background-color: rgba(251, 113, 133, 0.16) !important;
+      box-shadow: 0 0 20px rgba(251, 113, 133, 0.35) !important;
+    }
+
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 8px rgba(251, 113, 133, 0.4); }
+      50% { box-shadow: 0 0 20px rgba(251, 113, 133, 0.85); }
+    }
+
+    .timer-urgent {
+      animation: pulseBorder 0.7s infinite;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-slide {
+      animation: fadeSlide 0.28s ease-out forwards;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05080f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(34, 211, 238, 0.35);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation / Status Header -->
+  <header class="w-full max-w-7xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+      <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-400/50 flex items-center justify-center glow-cyan">
+        <svg class="w-6 h-6 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h3l2.5-6 4 12 2.5-6H21"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-sm sm:text-base font-extrabold tracking-wider text-white leading-none">
+          A-LEVEL PHYSICS: <span class="text-cyan-400 text-glow-cyan">KRILLION</span>
+        </h1>
+        <p class="text-[11px] font-mono-sci text-slate-400 tracking-wide mt-0.5">HIGH-STAKES ENERGY LADDER</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <!-- Leaderboard button -->
+      <button onclick="openLeaderboard()" class="px-3 py-2 rounded-xl text-xs font-mono-sci font-semibold border border-fuchsia-400/50 bg-fuchsia-500/10 text-fuchsia-200 hover:bg-fuchsia-500/20 hover:border-fuchsia-300 transition flex items-center gap-1.5" title="View High Scores">
+        <span>🏆</span>
+        <span class="hidden sm:inline">Leaderboard</span>
+      </button>
+
+      <!-- Sound toggle button (muted by default) -->
+      <button id="soundToggleBtn" onclick="toggleSound()" class="px-3 py-2 rounded-xl text-xs font-mono-sci font-semibold border border-slate-700 bg-slate-900/80 text-slate-300 hover:border-cyan-400/60 hover:text-cyan-300 transition flex items-center gap-1.5" title="Toggle Audio Synth">
+        <span id="soundIcon">🔇</span>
+        <span class="hidden sm:inline" id="soundLabel">SFX: OFF</span>
+      </button>
+
+      <!-- Mobile Ladder Drawer Toggle (visible only during active game on smaller screens) -->
+      <button id="mobileLadderBtn" onclick="toggleMobileLadder()" class="hidden lg:hidden px-3 py-2 rounded-xl text-xs font-mono-sci font-semibold border border-amber-400/50 bg-amber-500/10 text-amber-300 transition">
+        ⚡ LADDER
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 py-4 flex flex-col justify-center">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="startScreen" class="w-full max-w-3xl mx-auto glass-panel rounded-3xl p-6 sm:p-10 animate-fade-slide">
+      <div class="text-center mb-8">
+        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-mono-sci uppercase tracking-widest border border-cyan-400/40 bg-cyan-500/10 text-cyan-300 mb-4">
+          15 Tiers • 100 J → 1 Krillion J
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-3">
+          A-LEVEL PHYSICS:<br/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-amber-300 to-fuchsia-400">
+            KRILLION
+          </span>
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+          Climb the oscilloscope energy ladder using authentic A-Level Physics questions, worked solutions, and 4 specialist lifelines.
+        </p>
+      </div>
+
+      <!-- Topic Selector -->
+      <div class="mb-6">
+        <label class="block text-xs font-mono-sci uppercase tracking-widest text-slate-400 mb-3 text-center">Select Topic Mode</label>
+        <div id="topicPills" class="flex flex-wrap justify-center gap-2">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Settings Row -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
+        <button id="timerToggleBtn" onclick="toggleTimerMode()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-cyan-400/40 bg-cyan-500/10 text-cyan-200 text-xs font-mono-sci font-semibold flex items-center justify-center gap-2 hover:bg-cyan-500/20 transition">
+          <span id="timerToggleIcon">⏱️</span>
+          <span id="timerToggleText">Timer Mode: ON (45s / Q)</span>
+        </button>
+
+        <div class="text-xs font-mono-sci text-slate-400 px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-800">
+          Keys: <span class="text-cyan-300">A/B/C/D</span> or <span class="text-cyan-300">1–4</span>
+        </div>
+      </div>
+
+      <!-- Start Button -->
+      <div class="flex flex-col sm:flex-row justify-center gap-3">
+        <button onclick="startGame()" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-base sm:text-lg tracking-wider uppercase glow-cyan transition transform hover:-translate-y-0.5 active:translate-y-0">
+          ⚡ Energise & Start
+        </button>
+        <button onclick="openLeaderboard()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-fuchsia-500/15 hover:bg-fuchsia-500/25 border border-fuchsia-400/50 text-fuchsia-200 font-bold text-base tracking-wider uppercase glow-magenta transition">
+          🏆 Leaderboard
+        </button>
+      </div>
+
+      <!-- Quick Lifeline Legend -->
+      <div class="mt-8 pt-6 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+        <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+          <div class="text-amber-300 font-mono-sci font-bold text-xs">50:50</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Cut 2 wrong options</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+          <div class="text-cyan-300 font-mono-sci font-bold text-xs">Formula Sheet</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Key equation hint</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+          <div class="text-fuchsia-300 font-mono-sci font-bold text-xs">Ask Physicist</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Peer poll & tip</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
+          <div class="text-emerald-300 font-mono-sci font-bold text-xs">Quantum Tunnel</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">Skip 1 question safely</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE GAME SCREEN ==================== -->
+    <section id="gameScreen" class="hidden w-full grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Left/Main Play Area -->
+      <div class="lg:col-span-9 flex flex-col gap-4">
+
+        <!-- Status & Progress Header -->
+        <div class="glass-panel rounded-2xl p-4 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="qTierBadge" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-mono-sci text-xs font-bold">
+                TIER 1 / 15
+              </span>
+              <span id="qTopicBadge" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-medium">
+                Mechanics
+              </span>
+              <span id="streakBadge" class="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-400/30 text-amber-300 font-mono-sci text-xs font-semibold">
+                🔥 Streak: 0
+              </span>
+            </div>
+
+            <div class="text-right">
+              <div class="text-[10px] font-mono-sci uppercase text-slate-400">Current Target</div>
+              <div id="currentPrizeLabel" class="font-mono-sci text-sm sm:text-base font-bold text-amber-300">100 J</div>
+            </div>
+          </div>
+
+          <!-- Timer Bar -->
+          <div id="timerWrapper" class="w-full">
+            <div class="flex justify-between text-[11px] font-mono-sci text-slate-400 mb-1">
+              <span>OSCILLOSCOPE TIMER</span>
+              <span id="timerText" class="text-cyan-300 font-bold">45s</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+              <div id="timerBar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300" style="width: 100%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div id="questionCard" class="glass-panel rounded-3xl p-5 sm:p-8 animate-fade-slide">
+          <div class="mb-6">
+            <p id="questionText" class="text-lg sm:text-2xl font-semibold text-white leading-snug"></p>
+          </div>
+
+          <!-- Formula / Physicist Hint Banner (dynamically shown when lifelines are used) -->
+          <div id="hintBanner" class="hidden mb-5 p-4 rounded-2xl border border-cyan-400/40 bg-cyan-500/10 text-sm">
+            <div id="hintTitle" class="font-mono-sci text-xs font-bold uppercase text-cyan-300 mb-1"></div>
+            <div id="hintContent" class="text-slate-100"></div>
+            <div id="pollBars" class="hidden mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          </div>
+
+          <!-- 4 Option Cards -->
+          <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Lifelines Bar -->
+        <div class="glass-panel rounded-2xl p-3 sm:p-4 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <button id="ll5050" onclick="useLifeline('5050')" class="p-3 rounded-xl border border-amber-400/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 transition flex flex-col items-center justify-center gap-0.5 disabled:opacity-35 disabled:cursor-not-allowed">
+            <span class="font-mono-sci font-bold text-xs sm:text-sm">50:50</span>
+            <span class="text-[10px] text-amber-200/70">Eliminate 2</span>
+          </button>
+
+          <button id="llFormula" onclick="useLifeline('formula')" class="p-3 rounded-xl border border-cyan-400/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-200 transition flex flex-col items-center justify-center gap-0.5 disabled:opacity-35 disabled:cursor-not-allowed">
+            <span class="font-mono-sci font-bold text-xs sm:text-sm">ƒ(x) Formula</span>
+            <span class="text-[10px] text-cyan-200/70">Data Sheet Hint</span>
+          </button>
+
+          <button id="llPhysicist" onclick="useLifeline('physicist')" class="p-3 rounded-xl border border-fuchsia-400/40 bg-fuchsia-500/10 hover:bg-fuchsia-500/20 text-fuchsia-200 transition flex flex-col items-center justify-center gap-0.5 disabled:opacity-35 disabled:cursor-not-allowed">
+            <span class="font-mono-sci font-bold text-xs sm:text-sm">👥 Physicist</span>
+            <span class="text-[10px] text-fuchsia-200/70">Peer Poll</span>
+          </button>
+
+          <button id="llTunnel" onclick="useLifeline('tunnel')" class="p-3 rounded-xl border border-emerald-400/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-200 transition flex flex-col items-center justify-center gap-0.5 disabled:opacity-35 disabled:cursor-not-allowed">
+            <span class="font-mono-sci font-bold text-xs sm:text-sm">⚛️ Tunnel</span>
+            <span class="text-[10px] text-emerald-200/70">Skip Question</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Right Sidebar: Krillion Energy Ladder (Desktop) -->
+      <aside class="hidden lg:block lg:col-span-3 glass-panel rounded-3xl p-4 sticky top-4">
+        <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800">
+          <h3 class="font-mono-sci text-xs font-bold uppercase tracking-widest text-cyan-300">Energy Ladder</h3>
+          <span class="text-[10px] font-mono-sci text-amber-300">★ Safe Haven</span>
+        </div>
+        <div id="desktopLadder" class="flex flex-col-reverse gap-1">
+          <!-- Populated dynamically -->
+        </div>
+      </aside>
+
+    </section>
+
+    <!-- ==================== 3. END SCREEN ==================== -->
+    <section id="endScreen" class="hidden w-full max-w-4xl mx-auto glass-panel rounded-3xl p-6 sm:p-10 animate-fade-slide">
+      <div class="text-center mb-8">
+        <div id="endBadge" class="inline-block px-4 py-1.5 rounded-full text-xs font-mono-sci font-bold uppercase tracking-widest mb-4"></div>
+        <h2 id="endTitle" class="text-3xl sm:text-4xl font-extrabold text-white mb-2"></h2>
+        <p id="endSubtitle" class="text-slate-300 text-sm sm:text-base"></p>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+        <div class="p-4 rounded-2xl bg-slate-900/80 border border-amber-400/30 text-center">
+          <div class="text-[11px] font-mono-sci text-slate-400 uppercase">Total Energy</div>
+          <div id="statEnergy" class="text-lg sm:text-xl font-mono-sci font-bold text-amber-300 mt-1">0 J</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-900/80 border border-cyan-400/30 text-center">
+          <div class="text-[11px] font-mono-sci text-slate-400 uppercase">Tier Reached</div>
+          <div id="statTier" class="text-lg sm:text-xl font-mono-sci font-bold text-cyan-300 mt-1">0 / 15</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-900/80 border border-emerald-400/30 text-center">
+          <div class="text-[11px] font-mono-sci text-slate-400 uppercase">Accuracy</div>
+          <div id="statAccuracy" class="text-lg sm:text-xl font-mono-sci font-bold text-emerald-300 mt-1">0%</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-slate-900/80 border border-fuchsia-400/30 text-center">
+          <div class="text-[11px] font-mono-sci text-slate-400 uppercase">Best Streak</div>
+          <div id="statStreak" class="text-lg sm:text-xl font-mono-sci font-bold text-fuchsia-300 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row justify-center gap-3 mb-8">
+        <button onclick="startGame()" class="px-8 py-3.5 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm tracking-wider uppercase glow-cyan transition">
+          ↻ Play Again
+        </button>
+        <button onclick="goHome()" class="px-8 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-semibold text-sm tracking-wider uppercase transition">
+          Change Topic
+        </button>
+      </div>
+
+      <!-- Save Score to Local Leaderboard -->
+      <div id="saveScoreCard" class="mb-8 p-5 rounded-2xl bg-slate-900/90 border border-fuchsia-400/40 glow-magenta">
+        <div class="flex flex-col sm:flex-row sm:items-end gap-3">
+          <div class="flex-1">
+            <label for="playerNameInput" class="block text-xs font-mono-sci uppercase tracking-widest text-fuchsia-300 mb-1.5">
+              Save Run to High-Score Leaderboard
+            </label>
+            <input
+              id="playerNameInput"
+              type="text"
+              maxlength="12"
+              placeholder="Enter initials / name (default: ANON)"
+              class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-cyan-400 focus:outline-none text-white font-mono-sci text-sm uppercase tracking-wider"
+            />
+          </div>
+          <button
+            id="saveScoreBtn"
+            onclick="saveCurrentRunToLeaderboard()"
+            class="px-6 py-3 rounded-xl bg-gradient-to-r from-fuchsia-500 to-cyan-500 hover:from-fuchsia-400 hover:to-cyan-400 text-slate-950 font-extrabold text-xs sm:text-sm uppercase tracking-wider transition shrink-0"
+          >
+            💾 Save Score
+          </button>
+        </div>
+        <p id="saveScoreStatus" class="text-xs font-mono-sci text-slate-400 mt-2">
+          Top 10 runs are stored locally in your browser.
+        </p>
+      </div>
+
+      <!-- Wrong Answers Review Section -->
+      <div id="reviewSection" class="hidden border-t border-slate-800 pt-6">
+        <h3 class="font-mono-sci text-xs font-bold uppercase tracking-widest text-rose-300 mb-4">
+          Worked Solutions Review (Incorrect / Timed Out)
+        </h3>
+        <div id="reviewList" class="flex flex-col gap-3 max-h-96 overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== EXPLANATION MODAL / PANEL ==================== -->
+  <div id="explanationModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xl glass-panel rounded-3xl p-6 border border-cyan-400/40 animate-fade-slide">
+      <div class="flex items-center justify-between mb-3">
+        <span id="expStatusBadge" class="px-3 py-1 rounded-full font-mono-sci text-xs font-bold uppercase"></span>
+        <span id="expEnergyDelta" class="font-mono-sci text-sm font-bold text-amber-300"></span>
+      </div>
+      <h4 id="expAnswerTitle" class="text-base sm:text-lg font-bold text-white mb-2"></h4>
+      <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 text-sm text-slate-200 leading-relaxed mb-5">
+        <div class="font-mono-sci text-[11px] uppercase text-cyan-300 mb-1">Worked Solution</div>
+        <p id="expText"></p>
+      </div>
+      <button id="expNextBtn" onclick="proceedAfterExplanation()" class="w-full py-3.5 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm uppercase tracking-wider transition">
+        Continue
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE LADDER DRAWER ==================== -->
+  <div id="mobileLadderModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="toggleMobileLadder()">
+    <div class="w-full max-w-sm glass-panel rounded-3xl p-5" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800">
+        <h3 class="font-mono-sci text-xs font-bold uppercase tracking-widest text-cyan-300">Energy Ladder</h3>
+        <button onclick="toggleMobileLadder()" class="text-slate-400 hover:text-white text-sm font-bold">✕</button>
+      </div>
+      <div id="mobileLadder" class="flex flex-col-reverse gap-1 max-h-[70vh] overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ==================== LEADERBOARD MODAL ==================== -->
+  <div id="leaderboardModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLeaderboard()">
+    <div class="w-full max-w-3xl glass-panel rounded-3xl p-5 sm:p-7 border border-fuchsia-400/40 animate-fade-slide" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-800">
+        <div>
+          <h3 class="font-mono-sci text-sm sm:text-base font-bold uppercase tracking-widest text-fuchsia-300 flex items-center gap-2">
+            <span>🏆</span> High-Score Leaderboard (Top 10)
+          </h3>
+          <p class="text-[11px] font-mono-sci text-slate-400 mt-0.5">Stored locally under krillion_physics_leaderboard_v1</p>
+        </div>
+        <button onclick="closeLeaderboard()" class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 hover:text-white hover:border-cyan-400 transition font-bold">✕</button>
+      </div>
+
+      <!-- Empty State -->
+      <div id="leaderboardEmpty" class="hidden py-10 text-center rounded-2xl bg-slate-900/60 border border-slate-800">
+        <div class="text-3xl mb-2">⚛️</div>
+        <p class="text-sm font-semibold text-slate-200">No recorded runs yet!</p>
+        <p class="text-xs text-slate-400 mt-1">Complete a game and save your score to claim the #1 spot on the oscilloscope ladder.</p>
+      </div>
+
+      <!-- Scores Table -->
+      <div id="leaderboardTableWrap" class="hidden overflow-x-auto max-h-[55vh] overflow-y-auto rounded-2xl border border-slate-800">
+        <table class="w-full text-left border-collapse min-w-[540px]">
+          <thead class="bg-slate-900/95 sticky top-0 text-[11px] font-mono-sci uppercase text-slate-400 border-b border-slate-800">
+            <tr>
+              <th class="px-3 py-2.5">Rank</th>
+              <th class="px-3 py-2.5">Player</th>
+              <th class="px-3 py-2.5">Energy</th>
+              <th class="px-3 py-2.5">Tier</th>
+              <th class="px-3 py-2.5">Topic</th>
+              <th class="px-3 py-2.5">Accuracy</th>
+              <th class="px-3 py-2.5">Date</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardBody" class="divide-y divide-slate-800/80 text-xs font-mono-sci"></tbody>
+        </table>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+        <button id="clearLbBtn" onclick="requestClearLeaderboard()" class="px-4 py-2 rounded-xl text-xs font-mono-sci font-semibold border border-rose-500/40 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 transition">
+          🗑 Clear Leaderboard
+        </button>
+        <div id="clearLbConfirm" class="hidden flex items-center gap-2">
+          <span class="text-xs font-mono-sci text-rose-300">Delete all scores?</span>
+          <button onclick="confirmClearLeaderboard()" class="px-3 py-1.5 rounded-lg text-xs font-mono-sci font-bold bg-rose-500 hover:bg-rose-400 text-slate-950 transition">Yes, Reset</button>
+          <button onclick="cancelClearLeaderboard()" class="px-3 py-1.5 rounded-lg text-xs font-mono-sci bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Cancel</button>
+        </div>
+        <button onclick="closeLeaderboard()" class="px-5 py-2 rounded-xl text-xs font-mono-sci font-bold bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition ml-auto">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 2. AUTHENTIC A-LEVEL PHYSICS QUESTION BANK (50 QUESTIONS — 10 PER TOPIC)
+    // =========================================================================
+    const QUESTION_BANK = [
+      // --- MECHANICS & MATERIALS (10) ---
+      {
+        topic: "Mechanics & Materials",
+        difficulty: 1,
+        q: "A car accelerates uniformly from rest to 20 m s⁻¹ in 5.0 s. What distance does it travel during this time?",
+        options: ["25 m", "50 m", "100 m", "200 m"],
+        correct: 1,
+        formula: "s = ½(u + v)t",
+        explanation: "Using s = ½(u + v)t with u = 0, v = 20 m s⁻¹, and t = 5.0 s: s = ½ × (0 + 20) × 5.0 = 50 m."
+      },
+      {
+        topic: "Mechanics & Materials",
+        difficulty: 2,
+        q: "A ball of mass 0.50 kg hits a wall at 12 m s⁻¹ and rebounds straight back at 8.0 m s⁻¹. What is the magnitude of the impulse exerted by the wall?",
+        options: ["2.0 N s", "4.0 N s", "10 N s", "20 N s"],
+        correct: 2,
+        formula: "Impulse = Δp = m(v − u) (taking direction into account)",
+        explanation: "Let the initial direction be positive: u = +12 m s⁻¹ and v = −8.0 m s⁻¹. Δp = 0.50 × (−8.0 − 12) = −10 N s, so magnitude is 10 N s."
+      },
+      {
+        topic: "Mechanics & Materials",
+        difficulty: 3,
+        q: "Which quantity is always equal to the area under a force–extension graph up to the limit of proportionality?",
+        options: ["Young modulus", "Elastic potential energy", "Ultimate tensile stress", "Impulse"],
+        correct: 1,
+        formula: "E = ½ F ΔL",
+        explanation: "The work done stretching a material is stored as elastic potential energy: E = ∫ F dL = ½FΔL within the linear (Hookean) region."
+      },
+      {
+        topic: "Mechanics & Materials",
+        difficulty: 4,
+        q: "A wire of length 2.0 m and cross-sectional area 1.0 × 10⁻⁶ m² extends by 1.0 mm under a tensile force of 100 N. What is its Young modulus?",
+        options: ["1.0 × 10¹¹ Pa", "2.0 × 10¹¹ Pa", "5.0 × 10¹⁰ Pa", "2.0 × 10⁸ Pa"],
+        correct: 1,
+        formula: "E = (F / A) ÷ (ΔL / L) = FL / (AΔL)",
+        explanation: "E = (100 × 2.0) / (1.0 × 10⁻⁶ × 1.0 × 10⁻³) = 200 / 1.0 × 10⁻⁹ = 2.0 × 10¹¹ Pa."
+      },
+      {
+        topic: "Mechanics & Materials",
+        difficulty: 6,
+        q: "A projectile is launched horizontally at 15 m s⁻¹ from a cliff 20 m high (g = 9.81 m s⁻²). Approximately how long does it take to hit the ground?",
+        options: ["1.3 s", "2.0 s", "2.9 s", "4.1 s"],
+        correct: 1,
+        formula: "s = ut + ½at² (vertical component: u = 0)",
+        explanation: "Vertically, 20 = ½ × 9.81 × t², so t² = 40 / 9.81 ≈ 4.08, giving t ≈ 2.0 s."
+      },
+      {
+        topic: "Mechanics & Materials",
+        difficulty: 7,
+        q: "A uniform 4.0 m beam weighing 200 N is pivoted at its midpoint. A 300 N child sits 1.2 m from the pivot. How far from the pivot on the opposite side must a 400 N adult sit for equilibrium?",
+        options: ["0.60 m", "0.90 m", "1.2 m", "1.6 m"],
+        correct: 1,
+        formula: "Σ Clockwise moments = Σ Anticlockwise moments",
+        explanation: "Setting moments equal: 300 × 1.2 = 400 × d → 360 = 400d → d = 0.90 m."
+      },
+      {
+        topic: "Mechanics & Materials",
+        difficulty: 9,
+        q: "A 2.0 kg mass moves in a horizontal circle of radius 0.50 m at a constant speed of 4.0 m s⁻¹. What is the centripetal force acting on it?",
+        options: ["16 N", "32 N", "64 N", "128 N"],
+        correct: 2,
+        formula: "F = mv² / r",
+        explanation: "F = (2.0 × 4.0²) / 0.50 = (2.0 × 16) / 0.50 = 64 N."
+      },
+      {
+        topic: "Mechanics & Materials",
+        difficulty: 11,
+        q: "A mass-spring system undergoes simple harmonic motion with angular frequency ω = 5.0 rad s⁻¹ and amplitude A = 0.080 m. What is its maximum speed?",
+        options: ["0.20 m s⁻¹", "0.40 m s⁻¹", "2.0 m s⁻¹", "4.0 m s⁻¹"],
+        correct: 1,
+        formula: "v_max = ωA",
+        explanation: "In SHM, maximum speed occurs at the equilibrium position: v_max = ωA = 5.0 × 0.080 = 0.40 m s⁻¹."
+      },
+      {
+        topic: "Mechanics & Materials",
+        difficulty: 13,
+        q: "A liquid of density 800 kg m⁻³ is held in a cylindrical tank of depth 5.0 m. What is the hydrostatic pressure due to the liquid alone at the bottom? (g = 9.81 m s⁻²)",
+        options: ["3.9 kPa", "39 kPa", "78 kPa", "390 kPa"],
+        correct: 1,
+        formula: "Δp = ρgΔh",
+        explanation: "Δp = 800 × 9.81 × 5.0 = 39 240 Pa ≈ 39 kPa."
+      },
+      {
+        topic: "Mechanics & Materials",
+        difficulty: 15,
+        q: "Two springs of spring constant k are first connected in series and then in parallel. What is the ratio (k_parallel / k_series)?",
+        options: ["1 : 1", "2 : 1", "4 : 1", "8 : 1"],
+        correct: 2,
+        formula: "Parallel: k_p = k₁ + k₂; Series: 1/k_s = 1/k₁ + 1/k₂",
+        explanation: "In parallel, k_p = 2k. In series, 1/k_s = 2/k → k_s = k/2. The ratio k_p / k_s = (2k) / (k/2) = 4 : 1."
+      },
+
+      // --- WAVES & OPTICS (10) ---
+      {
+        topic: "Waves & Optics",
+        difficulty: 1,
+        q: "A wave has a frequency of 50 Hz and a wavelength of 0.40 m. What is its wave speed?",
+        options: ["20 m s⁻¹", "125 m s⁻¹", "0.008 m s⁻¹", "50.4 m s⁻¹"],
+        correct: 0,
+        formula: "v = fλ",
+        explanation: "Using the wave equation v = fλ: v = 50 × 0.40 = 20 m s⁻¹."
+      },
+      {
+        topic: "Waves & Optics",
+        difficulty: 3,
+        q: "Two points on a progressive wave are separated by a distance of λ/4. What is the phase difference between them?",
+        options: ["π/4 rad", "π/2 rad", "π rad", "2π rad"],
+        correct: 1,
+        formula: "φ = 2π (x / λ)",
+        explanation: "φ = 2π × (λ/4) / λ = π/2 rad (or 90°)."
+      },
+      {
+        topic: "Waves & Optics",
+        difficulty: 4,
+        q: "In Young's double-slit experiment, the fringe spacing w increases when:",
+        options: [
+          "The slit separation s is increased",
+          "The distance D to the screen is increased",
+          "The wavelength λ of light is decreased",
+          "The slit width is halved"
+        ],
+        correct: 1,
+        formula: "w = λD / s",
+        explanation: "Fringe spacing w is directly proportional to λ and D, and inversely proportional to s. Increasing D widens the fringes."
+      },
+      {
+        topic: "Waves & Optics",
+        difficulty: 5,
+        q: "Light travels from air (n ≈ 1.00) into glass (n = 1.50) at an angle of incidence of 30°. What is sin(θ₂) for the refracted ray?",
+        options: ["0.33", "0.50", "0.75", "0.87"],
+        correct: 0,
+        formula: "n₁ sin θ₁ = n₂ sin θ₂",
+        explanation: "1.00 × sin(30°) = 1.50 × sin(θ₂) → sin(θ₂) = 0.50 / 1.50 = 0.33."
+      },
+      {
+        topic: "Waves & Optics",
+        difficulty: 6,
+        q: "Which phenomenon proves that light waves are transverse rather than longitudinal?",
+        options: ["Diffraction", "Refraction", "Polarisation", "Interference"],
+        correct: 2,
+        formula: "Only transverse waves can be polarised",
+        explanation: "Polarisation restricts oscillations to a single plane perpendicular to the direction of travel, which is only possible for transverse waves."
+      },
+      {
+        topic: "Waves & Optics",
+        difficulty: 7,
+        q: "For a diffraction grating illuminated at normal incidence by monochromatic light, what happens to the angle of the first-order maximum if the slit spacing d is halved?",
+        options: ["sin θ halves", "sin θ doubles", "θ stays constant", "sin θ quadruples"],
+        correct: 1,
+        formula: "nλ = d sin θ",
+        explanation: "With n = 1, sin θ = λ / d. Halving d doubles the value of sin θ (provided it remains ≤ 1)."
+      },
+      {
+        topic: "Waves & Optics",
+        difficulty: 8,
+        q: "A string fixed at both ends has length 0.80 m and vibrates at its fundamental frequency of 250 Hz. What is the speed of the transverse wave on the string?",
+        options: ["100 m s⁻¹", "200 m s⁻¹", "400 m s⁻¹", "500 m s⁻¹"],
+        correct: 2,
+        formula: "λ = 2L (fundamental) and v = fλ",
+        explanation: "For the first harmonic, λ = 2L = 1.60 m. Thus v = fλ = 250 × 1.60 = 400 m s⁻¹."
+      },
+      {
+        topic: "Waves & Optics",
+        difficulty: 10,
+        q: "A monochromatic beam of intensity I₀ passes through an ideal polariser, then through a second polariser oriented at 60° to the first. What is the transmitted intensity after the second polariser?",
+        options: ["I₀ / 8", "I₀ / 4", "I₀ / 2", "3I₀ / 4"],
+        correct: 0,
+        formula: "I = I₁ cos²θ (after first polariser, I₁ = I₀ / 2)",
+        explanation: "Unpolarised light drops to I₁ = I₀/2 after the first polariser. After the second, I = (I₀/2) × cos²(60°) = (I₀/2) × (1/4) = I₀ / 8."
+      },
+      {
+        topic: "Waves & Optics",
+        difficulty: 11,
+        q: "What is the critical angle for light travelling from water (n = 1.33) into air (n = 1.00)?",
+        options: ["32.1°", "41.8°", "48.8°", "56.3°"],
+        correct: 2,
+        formula: "sin C = n₂ / n₁",
+        explanation: "sin C = 1.00 / 1.33 ≈ 0.7519 → C = arcsin(0.7519) ≈ 48.8°."
+      },
+      {
+        topic: "Waves & Optics",
+        difficulty: 14,
+        q: "A diffraction grating has 500 lines per mm. What is the slit spacing d in metres?",
+        options: ["2.0 × 10⁻⁶ m", "2.0 × 10⁻³ m", "5.0 × 10⁻⁷ m", "5.0 × 10⁻⁴ m"],
+        correct: 0,
+        formula: "d = 1 / N (where N is lines per metre)",
+        explanation: "500 lines per mm = 500 000 lines per m = 5.0 × 10⁵ m⁻¹. Thus d = 1 / (5.0 × 10⁵) = 2.0 × 10⁻⁶ m."
+      },
+
+      // --- ELECTRICITY (10) ---
+      {
+        topic: "Electricity",
+        difficulty: 1,
+        q: "A current of 3.0 A flows through a resistor for 2.0 minutes. How much charge passes through the resistor?",
+        options: ["1.5 C", "6.0 C", "180 C", "360 C"],
+        correct: 3,
+        formula: "Q = It (convert minutes to seconds)",
+        explanation: "t = 2.0 × 60 = 120 s. Therefore Q = 3.0 × 120 = 360 C."
+      },
+      {
+        topic: "Electricity",
+        difficulty: 2,
+        q: "Two resistors of 6.0 Ω and 3.0 Ω are connected in parallel. What is their combined resistance?",
+        options: ["1.5 Ω", "2.0 Ω", "4.5 Ω", "9.0 Ω"],
+        correct: 1,
+        formula: "1/Rₜ = 1/R₁ + 1/R₂",
+        explanation: "1/Rₜ = 1/6 + 1/3 = 3/6 = 1/2, so Rₜ = 2.0 Ω."
+      },
+      {
+        topic: "Electricity",
+        difficulty: 3,
+        q: "What is the electrical power dissipated by a 10 Ω resistor carrying a current of 3.0 A?",
+        options: ["30 W", "60 W", "90 W", "300 W"],
+        correct: 2,
+        formula: "P = I²R",
+        explanation: "P = 3.0² × 10 = 9.0 × 10 = 90 W."
+      },
+      {
+        topic: "Electricity",
+        difficulty: 4,
+        q: "A cell of e.m.f. 1.5 V and internal resistance 0.50 Ω supplies a current of 0.40 A to an external resistor. What is the terminal potential difference?",
+        options: ["0.20 V", "1.10 V", "1.30 V", "1.70 V"],
+        correct: 2,
+        formula: "V = ε − Ir",
+        explanation: "Lost volts Ir = 0.40 × 0.50 = 0.20 V. Terminal p.d. V = 1.5 − 0.20 = 1.30 V."
+      },
+      {
+        topic: "Electricity",
+        difficulty: 5,
+        q: "In a potential divider, a 12 V supply is connected across a 2.0 kΩ resistor and a 4.0 kΩ resistor in series. What is the voltage across the 4.0 kΩ resistor?",
+        options: ["4.0 V", "6.0 V", "8.0 V", "10 V"],
+        correct: 2,
+        formula: "V_out = V_in × R₂ / (R₁ + R₂)",
+        explanation: "V_out = 12 × 4.0 / (2.0 + 4.0) = 12 × (2/3) = 8.0 V."
+      },
+      {
+        topic: "Electricity",
+        difficulty: 7,
+        q: "A copper wire carries a steady current of 1.6 A. Approximately how many electrons pass a cross-section each second? (e = 1.6 × 10⁻¹⁹ C)",
+        options: ["1.0 × 10¹⁸", "1.0 × 10¹⁹", "1.6 × 10¹⁹", "1.0 × 10²⁰"],
+        correct: 1,
+        formula: "I = Q / t = ne / t",
+        explanation: "n / t = I / e = 1.6 / (1.6 × 10⁻¹⁹) = 1.0 × 10¹⁹ electrons per second."
+      },
+      {
+        topic: "Electricity",
+        difficulty: 8,
+        q: "Kirchhoff's Second Law is a direct consequence of which fundamental conservation law?",
+        options: ["Conservation of charge", "Conservation of energy", "Conservation of momentum", "Conservation of mass"],
+        correct: 1,
+        formula: "Σ ε = Σ IR around any closed loop",
+        explanation: "Kirchhoff's Voltage Law states that the sum of e.m.f.s equals the sum of p.d.s around a closed loop, reflecting conservation of energy per unit charge."
+      },
+      {
+        topic: "Electricity",
+        difficulty: 10,
+        q: "A copper wire has its length doubled and its diameter doubled. By what factor does its electrical resistance change?",
+        options: ["× 0.5", "× 1 (unchanged)", "× 2", "× 4"],
+        correct: 0,
+        formula: "R = ρL / A, where A = π(d/2)²",
+        explanation: "Doubling length gives ×2. Doubling diameter quadruples area (×4). Net factor = 2 / 4 = 0.5."
+      },
+      {
+        topic: "Electricity",
+        difficulty: 12,
+        q: "A 100 μF capacitor is charged to a potential difference of 12 V. How much energy is stored in the capacitor?",
+        options: ["0.60 mJ", "1.2 mJ", "7.2 mJ", "14.4 mJ"],
+        correct: 2,
+        formula: "E = ½CV²",
+        explanation: "E = ½ × (100 × 10⁻⁶) × 12² = 0.5 × 10⁻⁴ × 144 = 7.2 × 10⁻³ J = 7.2 mJ."
+      },
+      {
+        topic: "Electricity",
+        difficulty: 15,
+        q: "A 220 μF capacitor discharges through a 10 kΩ resistor. What is the time constant τ of the RC circuit?",
+        options: ["0.22 s", "2.2 s", "22 s", "220 s"],
+        correct: 1,
+        formula: "τ = RC",
+        explanation: "τ = (10 × 10³ Ω) × (220 × 10⁻⁶ F) = 2.2 s."
+      },
+
+      // --- FIELDS (GRAVITATIONAL, ELECTRIC & MAGNETIC) (10) ---
+      {
+        topic: "Fields",
+        difficulty: 4,
+        q: "According to Newton's law of gravitation, if the distance between two point masses is tripled, the gravitational force between them becomes:",
+        options: ["1/3 as large", "1/6 as large", "1/9 as large", "9 times as large"],
+        correct: 2,
+        formula: "F = −Gm₁m₂ / r²",
+        explanation: "Gravitational force obeys an inverse-square law: F ∝ 1/r². Tripling r multiplies F by 1/3² = 1/9."
+      },
+      {
+        topic: "Fields",
+        difficulty: 5,
+        q: "Which equation correctly expresses the relationship between orbital period T and orbital radius r for a planet orbiting a star (Kepler's Third Law)?",
+        options: ["T ∝ r", "T ∝ r²", "T² ∝ r³", "T³ ∝ r²"],
+        correct: 2,
+        formula: "T² = (4π² / GM) r³",
+        explanation: "Equating gravitational force to centripetal force gives GMm/r² = m(4π²r/T²), so T² ∝ r³."
+      },
+      {
+        topic: "Fields",
+        difficulty: 6,
+        q: "What is the unit of electric field strength E that is equivalent to N C⁻¹?",
+        options: ["V m⁻¹", "J m⁻¹", "A m⁻¹", "V m"],
+        correct: 0,
+        formula: "E = V / d = F / Q",
+        explanation: "Since E = V/d for a uniform field, electric field strength is equivalently measured in V m⁻¹."
+      },
+      {
+        topic: "Fields",
+        difficulty: 8,
+        q: "A proton moves perpendicular to a uniform magnetic field B with speed v. What is the shape of its path?",
+        options: ["Straight line", "Parabola", "Circle", "Ellipse"],
+        correct: 2,
+        formula: "F = BQv (always perpendicular to velocity)",
+        explanation: "Because the magnetic force is always perpendicular to the velocity vector, it acts purely as a centripetal force, producing uniform circular motion."
+      },
+      {
+        topic: "Fields",
+        difficulty: 9,
+        q: "Two equal positive point charges exert a repulsive force F when separated by distance r. If one charge is doubled and the distance is halved, the new force is:",
+        options: ["2F", "4F", "8F", "16F"],
+        correct: 2,
+        formula: "F = kQ₁Q₂ / r²",
+        explanation: "Doubling one charge gives ×2. Halving r gives ÷(1/2)² = ×4. Total force = 2 × 4 = 8F."
+      },
+      {
+        topic: "Fields",
+        difficulty: 10,
+        q: "Two parallel plates separated by 2.0 cm have a potential difference of 500 V between them. What is the uniform electric field strength between the plates?",
+        options: ["10 V m⁻¹", "250 V m⁻¹", "2.5 × 10⁴ V m⁻¹", "1.0 × 10⁵ V m⁻¹"],
+        correct: 2,
+        formula: "E = V / d",
+        explanation: "d = 0.020 m. E = 500 / 0.020 = 25 000 V m⁻¹ = 2.5 × 10⁴ V m⁻¹."
+      },
+      {
+        topic: "Fields",
+        difficulty: 12,
+        q: "A straight wire of length 0.50 m carries a current of 4.0 A perpendicular to a uniform magnetic field of flux density 0.30 T. What force acts on the wire?",
+        options: ["0.30 N", "0.60 N", "1.2 N", "2.4 N"],
+        correct: 1,
+        formula: "F = BIl sin θ",
+        explanation: "With θ = 90°, sin θ = 1. F = 0.30 × 4.0 × 0.50 = 0.60 N."
+      },
+      {
+        topic: "Fields",
+        difficulty: 13,
+        q: "A coil of 200 turns experiences a change in magnetic flux from 0.050 Wb to 0.010 Wb in 0.20 s. What is the magnitude of the induced e.m.f.?",
+        options: ["10 V", "20 V", "40 V", "80 V"],
+        correct: 2,
+        formula: "ε = −N (ΔΦ / Δt)",
+        explanation: "ΔΦ = 0.040 Wb. Magnitude ε = 200 × (0.040 / 0.20) = 200 × 0.20 = 40 V."
+      },
+      {
+        topic: "Fields",
+        difficulty: 14,
+        q: "Which statement correctly describes gravitational potential V at a point in a gravitational field?",
+        options: [
+          "It is always positive and zero at the surface",
+          "It is the work done per unit mass bringing a mass from infinity to that point",
+          "It is a vector pointing toward the centre of mass",
+          "It equals the gravitational force on a 1 kg mass"
+        ],
+        correct: 1,
+        formula: "V = −GM / r",
+        explanation: "Gravitational potential is a scalar defined as the work done per unit mass moving a small test mass from infinity (where V = 0) to that point."
+      },
+      {
+        topic: "Fields",
+        difficulty: 15,
+        q: "In a vacuum, what constant of proportionality appears in Coulomb's law F = Q₁Q₂ / (4πε₀r²)?",
+        options: [
+          "Permeability of free space μ₀",
+          "Permittivity of free space ε₀",
+          "Planck's constant ħ",
+          "Boltzmann's constant k_B"
+        ],
+        correct: 1,
+        formula: "ε₀ ≈ 8.85 × 10⁻¹² F m⁻¹",
+        explanation: "ε₀ is the permittivity of free space, governing the strength of electrostatic interactions in a vacuum."
+      },
+
+      // --- NUCLEAR & QUANTUM PHYSICS (10) ---
+      {
+        topic: "Nuclear & Quantum Physics",
+        difficulty: 3,
+        q: "Which type of ionising radiation has the greatest penetrating power through lead?",
+        options: ["Alpha (α)", "Beta-minus (β⁻)", "Beta-plus (β⁺)", "Gamma (γ)"],
+        correct: 3,
+        formula: "γ rays are high-energy electromagnetic photons",
+        explanation: "Gamma radiation is uncharged and massless electromagnetic radiation, so it interacts least readily with matter and penetrates furthest."
+      },
+      {
+        topic: "Nuclear & Quantum Physics",
+        difficulty: 5,
+        q: "What is the energy of a photon with frequency 5.0 × 10¹⁴ Hz? (h = 6.63 × 10⁻³⁴ J s)",
+        options: ["3.3 × 10⁻¹⁹ J", "1.3 × 10⁻⁴⁸ J", "6.6 × 10⁻¹⁹ J", "2.1 × 10⁻¹⁹ J"],
+        correct: 0,
+        formula: "E = hf",
+        explanation: "E = 6.63 × 10⁻³⁴ × 5.0 × 10¹⁴ = 3.315 × 10⁻¹⁹ J ≈ 3.3 × 10⁻¹⁹ J."
+      },
+      {
+        topic: "Nuclear & Quantum Physics",
+        difficulty: 6,
+        q: "A photon of energy 4.2 eV strikes a metal with a work function φ = 2.1 eV. What is the maximum kinetic energy of the emitted photoelectron?",
+        options: ["2.1 eV", "4.2 eV", "6.3 eV", "8.8 eV"],
+        correct: 0,
+        formula: "E_k(max) = hf − φ",
+        explanation: "E_k(max) = 4.2 − 2.1 = 2.1 eV."
+      },
+      {
+        topic: "Nuclear & Quantum Physics",
+        difficulty: 7,
+        q: "In the photoelectric effect, increasing the intensity of incident light (above the threshold frequency) causes:",
+        options: [
+          "An increase in maximum kinetic energy of photoelectrons",
+          "A decrease in the work function of the metal",
+          "An increase in the rate of emission of photoelectrons",
+          "A shift in threshold frequency to a lower value"
+        ],
+        correct: 2,
+        formula: "hf = φ + E_k(max)",
+        explanation: "Higher intensity means more photons per second, so more photoelectrons are emitted per second (higher photoelectric current), while E_k(max) depends only on frequency f."
+      },
+      {
+        topic: "Nuclear & Quantum Physics",
+        difficulty: 9,
+        q: "An electron drops from an energy level of −3.4 eV to −13.6 eV in a hydrogen atom. What is the energy of the emitted photon?",
+        options: ["3.4 eV", "6.8 eV", "10.2 eV", "17.0 eV"],
+        correct: 2,
+        formula: "ΔE = E₂ − E₁ = hf",
+        explanation: "ΔE = −3.4 − (−13.6) = 10.2 eV."
+      },
+      {
+        topic: "Nuclear & Quantum Physics",
+        difficulty: 10,
+        q: "What is the de Broglie wavelength of an electron moving with momentum 3.3 × 10⁻²⁴ kg m s⁻¹? (h = 6.6 × 10⁻³⁴ J s)",
+        options: ["0.5 × 10⁻¹⁰ m", "2.0 × 10⁻¹⁰ m", "5.0 × 10⁻¹⁰ m", "2.0 × 10⁻⁹ m"],
+        correct: 1,
+        formula: "λ = h / p",
+        explanation: "λ = (6.6 × 10⁻³⁴) / (3.3 × 10⁻²⁴) = 2.0 × 10⁻¹⁰ m."
+      },
+      {
+        topic: "Nuclear & Quantum Physics",
+        difficulty: 12,
+        q: "A radioactive isotope has a decay constant λ = 0.0693 s⁻¹. What is its half-life T½?",
+        options: ["0.10 s", "1.0 s", "10 s", "14.4 s"],
+        correct: 2,
+        formula: "T½ = ln(2) / λ ≈ 0.693 / λ",
+        explanation: "T½ = 0.693 / 0.0693 = 10 s."
+      },
+      {
+        topic: "Nuclear & Quantum Physics",
+        difficulty: 13,
+        q: "In Heisenberg's uncertainty principle, the product of the uncertainty in position Δx and momentum Δp satisfies Δx Δp ≥ ħ/2. What is ħ?",
+        options: ["h / 2π", "2πh", "h / c", "h² / 2"],
+        correct: 0,
+        formula: "ħ = h / 2π (reduced Planck constant)",
+        explanation: "The reduced Planck constant (h-bar) is defined as ħ = h / (2π) ≈ 1.055 × 10⁻³⁴ J s."
+      },
+      {
+        topic: "Nuclear & Quantum Physics",
+        difficulty: 14,
+        q: "When a uranium-238 nucleus (⁹²₂₃₈U) undergoes alpha decay, what are the atomic and mass numbers of the daughter nucleus?",
+        options: ["Z = 90, A = 234", "Z = 91, A = 234", "Z = 93, A = 238", "Z = 90, A = 236"],
+        correct: 0,
+        formula: "α particle = ⁴₂He",
+        explanation: "Emitting an alpha particle removes 2 protons (Z: 92 → 90) and 4 nucleons (A: 238 → 234), forming thorium-234."
+      },
+      {
+        topic: "Nuclear & Quantum Physics",
+        difficulty: 15,
+        q: "In nuclear fission, a mass defect of Δm = 0.20 u is converted into energy. Roughly how much energy is released? (1 u ≈ 931.5 MeV)",
+        options: ["46.6 MeV", "93.2 MeV", "186 MeV", "466 MeV"],
+        correct: 2,
+        formula: "E = Δmc² (1 u ≈ 931.5 MeV)",
+        explanation: "E = 0.20 × 931.5 MeV = 186.3 MeV ≈ 186 MeV."
+      }
+    ];
+
+    // =========================================================================
+    // 3. WEB AUDIO SYNTH ENGINE (Zero external files, muted by default)
+    // =========================================================================
+    let audioCtx = null;
+    let soundEnabled = false;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, duration = 0.14, type = "sine", gainVal = 0.08, delay = 0) {
+      if (!soundEnabled) return;
+      ensureAudio();
+      if (!audioCtx) return;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime + delay);
+      gain.gain.exponentialRampToValueAtTime(gainVal, audioCtx.currentTime + delay + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + delay + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(audioCtx.currentTime + delay);
+      osc.stop(audioCtx.currentTime + delay + duration + 0.02);
+    }
+
+    function sfxCorrect() {
+      playTone(523.25, 0.14, "triangle", 0.09, 0);
+      playTone(659.25, 0.14, "triangle", 0.09, 0.09);
+      playTone(783.99, 0.26, "triangle", 0.10, 0.18);
+    }
+
+    function sfxWrong() {
+      playTone(220, 0.22, "sawtooth", 0.07, 0);
+      playTone(165, 0.35, "sawtooth", 0.07, 0.16);
+    }
+
+    function sfxLifeline() {
+      playTone(440, 0.09, "sine", 0.07, 0);
+      playTone(880, 0.16, "sine", 0.07, 0.07);
+    }
+
+    function sfxTick() {
+      playTone(900, 0.04, "square", 0.025, 0);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundIcon").textContent = soundEnabled ? "🔊" : "🔇";
+      document.getElementById("soundLabel").textContent = soundEnabled ? "SFX: ON" : "SFX: OFF";
+      if (soundEnabled) playTone(660, 0.1, "sine", 0.06);
+    }
+
+    // =========================================================================
+    // 4. GAME STATE
+    // =========================================================================
+    let selectedTopic = "All Topics (Mixed)";
+    let timerEnabled = true;
+    const QUESTION_TIME = 45;
+
+    let sessionQuestions = [];
+    let currentIndex = 0; // 0 to 14
+    let currentQuestion = null;
+    let streak = 0;
+    let bestStreak = 0;
+    let correctCount = 0;
+    let answeredCount = 0;
+    let safeEnergy = 0;
+    let wrongReviews = [];
+
+    let lifelines = { "5050": false, formula: false, physicist: false, tunnel: false };
+    let isLocked = false;
+    let timerInterval = null;
+    let timeLeft = QUESTION_TIME;
+    let pendingAction = null; // "next" | "end"
+
+    // Local High-Score Leaderboard state
+    const LEADERBOARD_KEY = "krillion_physics_leaderboard_v1";
+    let lastSavedEntryId = null;
+    let currentRunSummary = null;
+
+    // =========================================================================
+    // 5. INITIALISATION & UI HELPERS
+    // =========================================================================
+    function init() {
+      renderTopicPills();
+      renderLadders();
+      bindKeyboard();
+    }
+
+    function renderTopicPills() {
+      const container = document.getElementById("topicPills");
+      container.innerHTML = "";
+      TOPICS.forEach(topic => {
+        const btn = document.createElement("button");
+        const active = topic === selectedTopic;
+        btn.className = active
+          ? "px-3.5 py-2 rounded-full text-xs font-semibold bg-cyan-500 text-slate-950 border border-cyan-300 glow-cyan transition"
+          : "px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-900/80 text-slate-300 border border-slate-700 hover:border-cyan-400/60 hover:text-cyan-200 transition";
+        btn.textContent = topic;
+        btn.onclick = () => {
+          selectedTopic = topic;
+          renderTopicPills();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function toggleTimerMode() {
+      timerEnabled = !timerEnabled;
+      document.getElementById("timerToggleIcon").textContent = timerEnabled ? "⏱️" : "∞";
+      document.getElementById("timerToggleText").textContent = timerEnabled
+        ? "Timer Mode: ON (45s / Q)"
+        : "Timer Mode: OFF (Casual)";
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildQuestionDeck() {
+      let pool = selectedTopic === "All Topics (Mixed)"
+        ? [...QUESTION_BANK]
+        : QUESTION_BANK.filter(q => q.topic === selectedTopic);
+
+      // Sort by difficulty with slight shuffle within similar tiers
+      pool.sort((a, b) => a.difficulty - b.difficulty + (Math.random() * 2 - 1));
+
+      // If a single topic has fewer than 15 questions, fill remaining from All Topics
+      if (pool.length < 15) {
+        const extras = shuffle(QUESTION_BANK.filter(q => q.topic !== selectedTopic));
+        pool = pool.concat(extras.slice(0, 15 - pool.length));
+      }
+
+      return pool.slice(0, 15);
+    }
+
+    function renderLadders() {
+      ["desktopLadder", "mobileLadder"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = "";
+
+        LADDER_TIERS.forEach((item, idx) => {
+          const isCurrent = idx === currentIndex && !document.getElementById("gameScreen").classList.contains("hidden");
+          const isPassed = idx < currentIndex;
+
+          const row = document.createElement("div");
+          let base = "flex items-center justify-between px-3 py-1.5 rounded-xl text-xs font-mono-sci transition ";
+          if (isCurrent) {
+            base += "bg-cyan-500/20 border border-cyan-400 text-cyan-200 font-bold glow-cyan";
+          } else if (isPassed) {
+            base += "bg-emerald-500/10 border border-emerald-500/30 text-emerald-300";
+          } else if (item.safe) {
+            base += "bg-amber-500/10 border border-amber-400/35 text-amber-300 font-semibold";
+          } else {
+            base += "bg-slate-900/40 border border-transparent text-slate-400";
+          }
+
+          row.className = base;
+          row.innerHTML = `
+            <span>${item.tier.toString().padStart(2, "0")}${item.safe ? " ★" : ""}</span>
+            <span>${item.label}</span>
+          `;
+          el.appendChild(row);
+        });
+      });
+    }
+
+    function toggleMobileLadder() {
+      document.getElementById("mobileLadderModal").classList.toggle("hidden");
+    }
+
+    function goHome() {
+      stopTimer();
+      document.getElementById("gameScreen").classList.add("hidden");
+      document.getElementById("endScreen").classList.add("hidden");
+      document.getElementById("explanationModal").classList.add("hidden");
+      document.getElementById("mobileLadderBtn").classList.add("hidden");
+      document.getElementById("startScreen").classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // 6. GAMEPLAY LOOP
+    // =========================================================================
+    function startGame() {
+      sessionQuestions = buildQuestionDeck();
+      currentIndex = 0;
+      streak = 0;
+      bestStreak = 0;
+      correctCount = 0;
+      answeredCount = 0;
+      safeEnergy = 0;
+      wrongReviews = [];
+      lifelines = { "5050": false, formula: false, physicist: false, tunnel: false };
+
+      document.getElementById("ll5050").disabled = false;
+      document.getElementById("llFormula").disabled = false;
+      document.getElementById("llPhysicist").disabled = false;
+      document.getElementById("llTunnel").disabled = false;
+
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("endScreen").classList.add("hidden");
+      document.getElementById("gameScreen").classList.remove("hidden");
+      document.getElementById("mobileLadderBtn").classList.remove("hidden");
+
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      isLocked = false;
+      currentQuestion = sessionQuestions[currentIndex];
+      const tierObj = LADDER_TIERS[currentIndex];
+
+      // Update badges
+      document.getElementById("qTierBadge").textContent = `TIER ${tierObj.tier} / 15`;
+      document.getElementById("qTopicBadge").textContent = currentQuestion.topic;
+      document.getElementById("streakBadge").textContent = `🔥 Streak: ${streak}`;
+      document.getElementById("currentPrizeLabel").textContent = tierObj.label;
+
+      // Reset hint banner
+      const hintBanner = document.getElementById("hintBanner");
+      hintBanner.classList.add("hidden");
+      document.getElementById("pollBars").classList.add("hidden");
+
+      // Render question text with slight animation reset
+      const qCard = document.getElementById("questionCard");
+      qCard.classList.remove("animate-fade-slide");
+      void qCard.offsetWidth;
+      qCard.classList.add("animate-fade-slide");
+      document.getElementById("questionText").textContent = currentQuestion.q;
+
+      // Render 4 options
+      const grid = document.getElementById("optionsGrid");
+      grid.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+      currentQuestion.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.id = `optBtn${i}`;
+        btn.className = "option-btn text-left p-4 rounded-2xl border border-slate-700 bg-slate-900/75 text-slate-100 flex items-center gap-3.5";
+        btn.onclick = () => selectAnswer(i);
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-slate-800 border border-slate-600 flex items-center justify-center font-mono-sci font-bold text-cyan-300 shrink-0">${letters[i]}</span>
+          <span class="text-sm sm:text-base font-medium">${opt}</span>
+        `;
+        grid.appendChild(btn);
+      });
+
+      renderLadders();
+      startTimer();
+    }
+
+    function startTimer() {
+      stopTimer();
+      const wrapper = document.getElementById("timerWrapper");
+      const bar = document.getElementById("timerBar");
+      const text = document.getElementById("timerText");
+
+      if (!timerEnabled) {
+        wrapper.classList.add("opacity-40");
+        bar.style.width = "100%";
+        bar.className = "h-full bg-cyan-400";
+        text.textContent = "CASUAL ∞";
+        return;
+      }
+
+      wrapper.classList.remove("opacity-40");
+      timeLeft = QUESTION_TIME;
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        if (timeLeft <= 5 && timeLeft > 0) sfxTick();
+        updateTimerUI();
+
+        if (timeLeft <= 0) {
+          stopTimer();
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const pct = Math.max(0, (timeLeft / QUESTION_TIME) * 100);
+      const bar = document.getElementById("timerBar");
+      const text = document.getElementById("timerText");
+      bar.style.width = `${pct}%`;
+      text.textContent = `${timeLeft}s`;
+
+      if (timeLeft <= 10) {
+        bar.className = "h-full bg-rose-500 transition-all duration-300 timer-urgent";
+        text.className = "text-rose-400 font-bold";
+      } else if (timeLeft <= 20) {
+        bar.className = "h-full bg-amber-400 transition-all duration-300";
+        text.className = "text-amber-300 font-bold";
+      } else {
+        bar.className = "h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300";
+        text.className = "text-cyan-300 font-bold";
+      }
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function selectAnswer(idx) {
+      if (isLocked) return;
+      isLocked = true;
+      stopTimer();
+      answeredCount++;
+
+      const isCorrect = idx === currentQuestion.correct;
+      const letters = ["A", "B", "C", "D"];
+
+      // Disable all buttons and highlight
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`optBtn${i}`);
+        if (btn) btn.disabled = true;
+      }
+
+      const chosenBtn = document.getElementById(`optBtn${idx}`);
+      const correctBtn = document.getElementById(`optBtn${currentQuestion.correct}`);
+      if (correctBtn) correctBtn.classList.add("option-correct");
+
+      if (isCorrect) {
+        sfxCorrect();
+        correctCount++;
+        streak++;
+        if (streak > bestStreak) bestStreak = streak;
+
+        const tierObj = LADDER_TIERS[currentIndex];
+        if (tierObj.safe) safeEnergy = tierObj.value;
+
+        if (currentIndex === 14) {
+          showExplanation(true, `Correct! ${letters[idx]}`, `+${tierObj.label}`, "end");
+        } else {
+          showExplanation(true, `Correct! ${letters[idx]}`, `Advancing to ${LADDER_TIERS[currentIndex + 1].label}`, "next");
+        }
+      } else {
+        sfxWrong();
+        if (chosenBtn) chosenBtn.classList.add("option-wrong");
+        wrongReviews.push({
+          q: currentQuestion.q,
+          correctAnswer: `${letters[currentQuestion.correct]}: ${currentQuestion.options[currentQuestion.correct]}`,
+          userAnswer: `${letters[idx]}: ${currentQuestion.options[idx]}`,
+          explanation: currentQuestion.explanation
+        });
+        showExplanation(false, `Incorrect — Answer was ${letters[currentQuestion.correct]}`, `Safe Energy: ${formatEnergy(safeEnergy)}`, "end");
+      }
+    }
+
+    function handleTimeout() {
+      if (isLocked) return;
+      isLocked = true;
+      answeredCount++;
+      sfxWrong();
+
+      const letters = ["A", "B", "C", "D"];
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`optBtn${i}`);
+        if (btn) btn.disabled = true;
+      }
+      const correctBtn = document.getElementById(`optBtn${currentQuestion.correct}`);
+      if (correctBtn) correctBtn.classList.add("option-correct");
+
+      wrongReviews.push({
+        q: currentQuestion.q,
+        correctAnswer: `${letters[currentQuestion.correct]}: ${currentQuestion.options[currentQuestion.correct]}`,
+        userAnswer: "Time Expired",
+        explanation: currentQuestion.explanation
+      });
+
+      showExplanation(false, `Time Up! Answer was ${letters[currentQuestion.correct]}`, `Safe Energy: ${formatEnergy(safeEnergy)}`, "end");
+    }
+
+    // =========================================================================
+    // 7. LIFELINES
+    // =========================================================================
+    function useLifeline(type) {
+      if (isLocked || lifelines[type]) return;
+      lifelines[type] = true;
+      sfxLifeline();
+
+      if (type === "5050") {
+        document.getElementById("ll5050").disabled = true;
+        const wrongIndices = shuffle([0, 1, 2, 3].filter(i => i !== currentQuestion.correct));
+        wrongIndices.slice(0, 2).forEach(i => {
+          const btn = document.getElementById(`optBtn${i}`);
+          btn.disabled = true;
+          btn.classList.add("option-eliminated");
+        });
+      }
+
+      if (type === "formula") {
+        document.getElementById("llFormula").disabled = true;
+        const banner = document.getElementById("hintBanner");
+        banner.classList.remove("hidden");
+        document.getElementById("hintTitle").textContent = "ƒ(x) Formula Sheet Hint";
+        document.getElementById("hintContent").textContent = currentQuestion.formula;
+        document.getElementById("pollBars").classList.add("hidden");
+      }
+
+      if (type === "physicist") {
+        document.getElementById("llPhysicist").disabled = true;
+        const banner = document.getElementById("hintBanner");
+        banner.classList.remove("hidden");
+        document.getElementById("hintTitle").textContent = "👥 Ask the Physicist (Simulated Peer Poll)";
+        document.getElementById("hintContent").textContent = "Here is the confidence distribution from 100 A-Level Physics teachers:";
+
+        // Generate realistic poll favoring the correct answer
+        const correctPct = Math.floor(Math.random() * 24) + 52; // 52% - 75%
+        let remaining = 100 - correctPct;
+        const dist = [0, 0, 0, 0];
+        dist[currentQuestion.correct] = correctPct;
+
+        const others = [0, 1, 2, 3].filter(i => i !== currentQuestion.correct);
+        others.forEach((idx, pos) => {
+          if (pos === others.length - 1) {
+            dist[idx] = remaining;
+          } else {
+            const val = Math.floor(Math.random() * (remaining + 1));
+            dist[idx] = val;
+            remaining -= val;
+          }
+        });
+
+        const letters = ["A", "B", "C", "D"];
+        const pollBars = document.getElementById("pollBars");
+        pollBars.classList.remove("hidden");
+        pollBars.innerHTML = dist.map((pct, i) => `
+          <div class="p-2 rounded-xl bg-slate-900/90 border border-slate-700 text-center">
+            <div class="font-mono-sci text-xs font-bold text-fuchsia-300">${letters[i]}: ${pct}%</div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full mt-1 overflow-hidden">
+              <div class="h-full bg-fuchsia-400" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      if (type === "tunnel") {
+        document.getElementById("llTunnel").disabled = true;
+        stopTimer();
+        // Skip without losing streak
+        const nextIdx = currentIndex + 1;
+        if (nextIdx >= 15) {
+          endGame(true);
+        } else {
+          currentIndex = nextIdx;
+          loadQuestion();
+        }
+      }
+    }
+
+    // =========================================================================
+    // 8. EXPLANATION MODAL & END SCREEN
+    // =========================================================================
+    function showExplanation(isCorrect, title, energyDelta, action) {
+      pendingAction = action;
+      const modal = document.getElementById("explanationModal");
+      const badge = document.getElementById("expStatusBadge");
+      const btn = document.getElementById("expNextBtn");
+
+      badge.textContent = isCorrect ? "✓ Correct" : "✕ Incorrect";
+      badge.className = isCorrect
+        ? "px-3 py-1 rounded-full font-mono-sci text-xs font-bold uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"
+        : "px-3 py-1 rounded-full font-mono-sci text-xs font-bold uppercase bg-rose-500/20 text-rose-300 border border-rose-400/40";
+
+      document.getElementById("expEnergyDelta").textContent = energyDelta;
+      document.getElementById("expAnswerTitle").textContent = title;
+      document.getElementById("expText").textContent = currentQuestion.explanation;
+      btn.textContent = action === "end" ? "View Final Results" : "Next Question →";
+
+      modal.classList.remove("hidden");
+    }
+
+    function proceedAfterExplanation() {
+      document.getElementById("explanationModal").classList.add("hidden");
+      if (pendingAction === "next") {
+        currentIndex++;
+        loadQuestion();
+      } else {
+        const wonAll = currentIndex === 14 && correctCount > 0 && wrongReviews.length === 0;
+        endGame(wonAll);
+      }
+    }
+
+    function formatEnergy(val) {
+      if (val >= 1000000000) return "1 Krillion J";
+      if (val >= 1000000) return `${val / 1000000} MJ`;
+      if (val >= 1000) return `${val / 1000} kJ`;
+      return `${val} J`;
+    }
+
+    function endGame(wonAll) {
+      stopTimer();
+      document.getElementById("gameScreen").classList.add("hidden");
+      document.getElementById("mobileLadderBtn").classList.add("hidden");
+      document.getElementById("endScreen").classList.remove("hidden");
+
+      const badge = document.getElementById("endBadge");
+      const title = document.getElementById("endTitle");
+      const subtitle = document.getElementById("endSubtitle");
+
+      if (wonAll) {
+        badge.textContent = "👑 KRILLION CHAMPION";
+        badge.className = "inline-block px-4 py-1.5 rounded-full text-xs font-mono-sci font-bold uppercase tracking-widest mb-4 bg-amber-500/20 text-amber-300 border border-amber-400/50 glow-amber";
+        title.textContent = "1 Krillion Joules Achieved!";
+        subtitle.textContent = "Unstoppable physics mastery across all 15 tiers.";
+      } else {
+        badge.textContent = "EXPERIMENT COMPLETE";
+        badge.className = "inline-block px-4 py-1.5 rounded-full text-xs font-mono-sci font-bold uppercase tracking-widest mb-4 bg-cyan-500/20 text-cyan-300 border border-cyan-400/40";
+        title.textContent = "Run Terminated";
+        subtitle.textContent = "Review the worked solution below and climb even higher next time.";
+      }
+
+      const finalEnergy = wonAll ? 1000000000 : safeEnergy;
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+      document.getElementById("statEnergy").textContent = formatEnergy(finalEnergy);
+      document.getElementById("statTier").textContent = `${wonAll ? 15 : currentIndex} / 15`;
+      document.getElementById("statAccuracy").textContent = `${accuracy}%`;
+      document.getElementById("statStreak").textContent = bestStreak;
+
+      // Prepare summary for localStorage leaderboard saving
+      currentRunSummary = {
+        energy: finalEnergy,
+        tier: wonAll ? 15 : currentIndex,
+        topic: selectedTopic === "All Topics (Mixed)" ? "Mixed" : selectedTopic,
+        correct: correctCount,
+        attempted: answeredCount,
+        accuracy
+      };
+
+      const saveBtn = document.getElementById("saveScoreBtn");
+      const nameInput = document.getElementById("playerNameInput");
+      const saveStatus = document.getElementById("saveScoreStatus");
+      saveBtn.disabled = false;
+      saveBtn.textContent = "💾 Save Score";
+      saveBtn.classList.remove("opacity-50", "cursor-not-allowed");
+      nameInput.value = "";
+      saveStatus.textContent = "Top 10 runs are stored locally in your browser.";
+      saveStatus.className = "text-xs font-mono-sci text-slate-400 mt-2";
+
+      const reviewSection = document.getElementById("reviewSection");
+      const reviewList = document.getElementById("reviewList");
+      if (wrongReviews.length > 0) {
+        reviewSection.classList.remove("hidden");
+        reviewList.innerHTML = wrongReviews.map(item => `
+          <div class="p-4 rounded-2xl bg-slate-900/80 border border-rose-400/30">
+            <p class="text-sm font-semibold text-white mb-2">${item.q}</p>
+            <div class="text-xs font-mono-sci text-rose-300 mb-1">Your answer: ${item.userAnswer}</div>
+            <div class="text-xs font-mono-sci text-emerald-300 mb-2">Correct answer: ${item.correctAnswer}</div>
+            <p class="text-xs text-slate-300 leading-relaxed">${item.explanation}</p>
+          </div>
+        `).join("");
+      } else {
+        reviewSection.classList.add("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 8B. LOCAL HIGH-SCORE LEADERBOARD (localStorage)
+    // =========================================================================
+    function getLeaderboard() {
+      try {
+        const raw = localStorage.getItem(LEADERBOARD_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLeaderboard(entries) {
+      try {
+        localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(entries));
+      } catch (e) {
+        // Ignore storage quota / privacy mode errors gracefully
+      }
+    }
+
+    function saveCurrentRunToLeaderboard() {
+      if (!currentRunSummary) return;
+      const input = document.getElementById("playerNameInput");
+      const rawName = (input.value || "").trim().toUpperCase();
+      const playerName = rawName.length > 0 ? rawName.slice(0, 12) : "ANON";
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "2-digit"
+      });
+
+      const entryId = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const entry = {
+        id: entryId,
+        name: playerName,
+        energy: currentRunSummary.energy,
+        tier: currentRunSummary.tier,
+        topic: currentRunSummary.topic,
+        correct: currentRunSummary.correct,
+        attempted: currentRunSummary.attempted,
+        accuracy: currentRunSummary.accuracy,
+        date: dateStr
+      };
+
+      const board = getLeaderboard();
+      board.push(entry);
+      board.sort((a, b) => {
+        if (b.energy !== a.energy) return b.energy - a.energy;
+        if (b.tier !== a.tier) return b.tier - a.tier;
+        return b.accuracy - a.accuracy;
+      });
+
+      const top10 = board.slice(0, 10);
+      saveLeaderboard(top10);
+      lastSavedEntryId = entryId;
+
+      const madeTop10 = top10.some(item => item.id === entryId);
+      const saveBtn = document.getElementById("saveScoreBtn");
+      const saveStatus = document.getElementById("saveScoreStatus");
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = "✓ Saved";
+      saveBtn.classList.add("opacity-50", "cursor-not-allowed");
+
+      if (madeTop10) {
+        saveStatus.textContent = `Saved ${playerName} to the Top 10 Leaderboard!`;
+        saveStatus.className = "text-xs font-mono-sci text-emerald-300 mt-2";
+      } else {
+        saveStatus.textContent = `Run recorded, but it didn't crack the current Top 10.`;
+        saveStatus.className = "text-xs font-mono-sci text-amber-300 mt-2";
+      }
+
+      openLeaderboard();
+    }
+
+    function openLeaderboard() {
+      cancelClearLeaderboard();
+      renderLeaderboard();
+      document.getElementById("leaderboardModal").classList.remove("hidden");
+    }
+
+    function closeLeaderboard() {
+      document.getElementById("leaderboardModal").classList.add("hidden");
+    }
+
+    function renderLeaderboard() {
+      const board = getLeaderboard();
+      const emptyEl = document.getElementById("leaderboardEmpty");
+      const tableWrap = document.getElementById("leaderboardTableWrap");
+      const tbody = document.getElementById("leaderboardBody");
+      const clearBtn = document.getElementById("clearLbBtn");
+
+      if (board.length === 0) {
+        emptyEl.classList.remove("hidden");
+        tableWrap.classList.add("hidden");
+        clearBtn.classList.add("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      tableWrap.classList.remove("hidden");
+      clearBtn.classList.remove("hidden");
+
+      tbody.innerHTML = board.map((entry, idx) => {
+        const rank = idx + 1;
+        const isNew = entry.id === lastSavedEntryId;
+        let rankBadge = `<span class="text-slate-400">#${rank}</span>`;
+        if (rank === 1) rankBadge = `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 font-bold">🥇 #1</span>`;
+        else if (rank === 2) rankBadge = `<span class="px-2 py-0.5 rounded-full bg-slate-300/20 text-slate-200 border border-slate-400/40 font-bold">🥈 #2</span>`;
+        else if (rank === 3) rankBadge = `<span class="px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-400/40 font-bold">🥉 #3</span>`;
+
+        const rowClass = isNew
+          ? "bg-cyan-500/15 text-white border-l-2 border-cyan-400"
+          : "hover:bg-slate-900/70 text-slate-200";
+
+        return `
+          <tr class="${rowClass} transition">
+            <td class="px-3 py-2.5 whitespace-nowrap">${rankBadge}</td>
+            <td class="px-3 py-2.5 font-bold whitespace-nowrap ${isNew ? "text-cyan-300" : "text-white"}">${escapeHtml(entry.name)}${isNew ? ' <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyan-500/25 text-cyan-200 ml-1">NEW</span>' : ""}</td>
+            <td class="px-3 py-2.5 text-amber-300 font-bold whitespace-nowrap">${formatEnergy(entry.energy)}</td>
+            <td class="px-3 py-2.5 text-cyan-300 whitespace-nowrap">${entry.tier} / 15</td>
+            <td class="px-3 py-2.5 text-slate-300 whitespace-nowrap">${escapeHtml(entry.topic)}</td>
+            <td class="px-3 py-2.5 text-emerald-300 whitespace-nowrap">${entry.correct}/${entry.attempted} (${entry.accuracy}%)</td>
+            <td class="px-3 py-2.5 text-slate-400 whitespace-nowrap">${escapeHtml(entry.date)}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function requestClearLeaderboard() {
+      document.getElementById("clearLbBtn").classList.add("hidden");
+      document.getElementById("clearLbConfirm").classList.remove("hidden");
+    }
+
+    function cancelClearLeaderboard() {
+      const confirmEl = document.getElementById("clearLbConfirm");
+      const btnEl = document.getElementById("clearLbBtn");
+      if (confirmEl) confirmEl.classList.add("hidden");
+      if (btnEl && getLeaderboard().length > 0) btnEl.classList.remove("hidden");
+    }
+
+    function confirmClearLeaderboard() {
+      try {
+        localStorage.removeItem(LEADERBOARD_KEY);
+      } catch (e) {
+        // Ignore storage errors
+      }
+      lastSavedEntryId = null;
+      cancelClearLeaderboard();
+      renderLeaderboard();
+    }
+
+    // =========================================================================
+    // 9. KEYBOARD SHORTCUTS (A/B/C/D or 1/2/3/4)
+    // =========================================================================
+    function bindKeyboard() {
+      window.addEventListener("keydown", (e) => {
+        if (document.getElementById("gameScreen").classList.contains("hidden")) return;
+        if (!document.getElementById("explanationModal").classList.contains("hidden")) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            proceedAfterExplanation();
+          }
+          return;
+        }
+        const keyMap = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+        const idx = keyMap[e.key.toLowerCase()];
+        if (idx !== undefined) {
+          const btn = document.getElementById(`optBtn${idx}`);
+          if (btn && !btn.disabled) selectAnswer(idx);
+        }
+      });
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
